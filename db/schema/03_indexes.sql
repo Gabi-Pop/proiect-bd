@@ -1,1 +1,9 @@
-
+CREATE INDEX idx_angajat_departament ON angajat (id_departament);
+CREATE INDEX idx_proiect_client ON proiect (id_client);
+CREATE INDEX idx_proiect_manager ON proiect (id_manager);
+CREATE INDEX idx_sarcina_proiect ON sarcina (id_proiect);
+CREATE INDEX idx_sarcina_angajat ON sarcina (id_angajat);
+CREATE INDEX idx_pontaj_sarcina ON pontaj (id_sarcina);
+CREATE INDEX idx_pontaj_angajat ON pontaj (id_angajat);
+CREATE INDEX idx_livrabil_proiect ON livrabil (id_proiect);
+CREATE INDEX idx_problema_proiect ON problema_tehnica (id_proiect);

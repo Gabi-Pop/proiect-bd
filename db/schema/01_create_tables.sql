@@ -16,7 +16,7 @@ CREATE TABLE departament (
 );
 
 CREATE TABLE rol (
-    id_rol   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_rol INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     denumire VARCHAR(50) NOT NULL
 );
 
@@ -24,28 +24,28 @@ CREATE TABLE angajat (
     id_angajat INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nume VARCHAR(50) NOT NULL,
     prenume VARCHAR(50) NOT NULL,
-    email VARCHAR(100),
+    email VARCHAR(100) NOT NULL,
     telefon VARCHAR(20),
-    functie VARCHAR(50),
-    data_angajarii DATE,
+    functie VARCHAR(50) NOT NULL,
+    data_angajarii DATE NOT NULL,
     id_departament INTEGER NOT NULL
 );
 
 CREATE TABLE client (
     id_client INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     denumire VARCHAR(100) NOT NULL,
-    email VARCHAR(100),
+    email VARCHAR(100) NOT NULL,
     telefon VARCHAR(20),
     adresa VARCHAR(200)
 );
 
 CREATE TABLE utilizator (
     id_utilizator INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
     parola_hash VARCHAR(255) NOT NULL,
     id_rol INTEGER NOT NULL,
-    id_angajat INTEGER,
-    id_client INTEGER
+    id_angajat INTEGER UNIQUE,
+    id_client INTEGER UNIQUE
 );
 
 CREATE TABLE proiect (
@@ -61,7 +61,7 @@ CREATE TABLE proiect (
 );
 
 CREATE TABLE alocare (
-    id_angajat INTEGER NOT NULL,
+    id_angajat INTEGER NOT NULL, 
     id_proiect INTEGER NOT NULL,
     rol_in_proiect VARCHAR(50),
     data_alocare DATE,

@@ -12,7 +12,7 @@ INSERT INTO angajat (nume, prenume, email, telefon, functie, data_angajarii, id_
     ('Băbuț', 'Alex', 'babut.alex@firma.ro', '0750123456', 'Tehnician suport', '2023-07-17', 3),
     ('Cîrmaci', 'Andrei', 'cirmaci.andrei@firma.ro', '0750654321', 'Administrator', '2022-12-02', 5),
     ('Făt', 'George', 'fat.george@firma.ro', '0745123123', 'Project manager', '2015-09-25', 4),
-    ('Pop', 'Ion', 'pop.ion@firma.ro', '0745123456', 'Programator' '2021-10-30', 1)
+    ('Pop', 'Ion', 'pop.ion@firma.ro', '0745123456', 'Programator', '2021-10-30', 1),
     ('Gherman', 'David', 'gherman.david@firma.ro', '0745555555', 'Tester', '2020-05-13', 2);
 
 INSERT INTO client (denumire, email, telefon, adresa) VALUES

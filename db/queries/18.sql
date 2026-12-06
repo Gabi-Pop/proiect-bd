@@ -1,0 +1,2 @@
+INSERT INTO sarcina (titlu, descriere, prioritate, stare, data_creare, termen, id_proiect, id_angajat)
+VALUES ('Optimizare interogări', 'Indecși și optimizarea rapoartelor', 'medie', 'deschisa','2026-12-06', '2026-12-20', 3, 2);

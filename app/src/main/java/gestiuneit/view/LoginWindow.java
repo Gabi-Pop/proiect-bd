@@ -4,6 +4,11 @@ package gestiuneit.view;
 import javax.swing.*;
 import java.awt.*;
 
+import gestiuneit.model.Utilizator;
+import gestiuneit.service.AuthService;
+import java.sql.SQLException;
+
+
 public class LoginWindow extends JFrame {
 
     private JPanel myPanel;
@@ -51,12 +56,13 @@ public class LoginWindow extends JFrame {
         creareCont.setFocusPainted(false);
 
         // Actiunea butonului Autentificare
+
         autentificare.addActionListener(e -> {
 
-            String utilizator = textNumeUtilizator.getText();
+            String username = textNumeUtilizator.getText().trim();
             String parola = new String(textParola.getPassword());
 
-            if (utilizator.trim().isEmpty() || parola.isEmpty()) {
+            if (username.isEmpty() || parola.isEmpty()) {
 
                 JOptionPane.showMessageDialog(
                         this,
@@ -68,10 +74,47 @@ public class LoginWindow extends JFrame {
                 return;
             }
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Functionalitatea de autentificare va fi implementata ulterior."
-            );
+            try {
+
+                AuthService authService = new AuthService();
+
+                Utilizator utilizator =
+                        authService.autentificare(username, parola);
+
+                if (utilizator != null) {
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Autentificare realizata cu succes!\n"
+                                    + "Bine ai venit, "
+                                    + utilizator.getUsername() + "!",
+                            "Succes",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+
+                    // Ulterior vom deschide MainWindow aici.
+
+                } else {
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Nume de utilizator sau parola incorecta!",
+                            "Eroare autentificare",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                }
+
+            } catch (SQLException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Eroare la conectarea cu baza de date!",
+                        "Eroare",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                ex.printStackTrace();
+            }
         });
 
         // Actiunea butonului Creare cont

@@ -57,11 +57,14 @@ public class LoginWindow extends JFrame {
 
         // Actiunea butonului Autentificare
 
+
         autentificare.addActionListener(e -> {
 
+            // Preluam datele introduse de utilizator
             String username = textNumeUtilizator.getText().trim();
             String parola = new String(textParola.getPassword());
 
+            // Verificam daca toate campurile au fost completate
             if (username.isEmpty() || parola.isEmpty()) {
 
                 JOptionPane.showMessageDialog(
@@ -76,26 +79,22 @@ public class LoginWindow extends JFrame {
 
             try {
 
+                // Verificam datele de autentificare
                 AuthService authService = new AuthService();
-
-                Utilizator utilizator =
-                        authService.autentificare(username, parola);
+                Utilizator utilizator = authService.autentificare(username, parola);
 
                 if (utilizator != null) {
 
-                    JOptionPane.showMessageDialog(
-                            this,
-                            "Autentificare realizata cu succes!\n"
-                                    + "Bine ai venit, "
-                                    + utilizator.getUsername() + "!",
-                            "Succes",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                    // Deschidem fereastra principala
+                    MainWindow mainWindow = new MainWindow(utilizator);
+                    mainWindow.setVisible(true);
 
-                    // Ulterior vom deschide MainWindow aici.
+                    // Inchidem fereastra de autentificare
+                    dispose();
 
                 } else {
 
+                    // Afisam un mesaj daca datele sunt incorecte
                     JOptionPane.showMessageDialog(
                             this,
                             "Nume de utilizator sau parola incorecta!",
@@ -106,6 +105,7 @@ public class LoginWindow extends JFrame {
 
             } catch (SQLException ex) {
 
+                // Afisam eroarea daca nu ne putem conecta la baza de date
                 JOptionPane.showMessageDialog(
                         this,
                         "Eroare la conectarea cu baza de date!",

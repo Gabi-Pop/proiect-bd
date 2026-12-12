@@ -12,7 +12,7 @@ public class DatabaseConnection {
     private static final Properties properties = new Properties();
 
     static {
-        try (FileInputStream input = new FileInputStream("app/db.properties")) {
+        try (FileInputStream input = new FileInputStream("db.properties")) {
             properties.load(input);
         } catch (IOException e) {
             throw new RuntimeException(

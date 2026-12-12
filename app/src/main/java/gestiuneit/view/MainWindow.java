@@ -1,7 +1,7 @@
 
 package gestiuneit.view;
 
-import com.formdev.flatlaf.FlatLightLaf;
+import gestiuneit.model.Utilizator;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,32 +33,39 @@ public class MainWindow extends JFrame {
     private JButton buttonRapoarte;
     private JButton buttonDeconectare;
 
-    public MainWindow() {
+    // Dimensiunile stabilite in GUI Designer
+    private static final int LATIME_MENIU = 380;
+    private static final int INALTIME_HEADER = 110;
+    private static final int LATIME_BUTON = 325;
+    private static final int INALTIME_BUTON = 40;
+    private static final int SPATIU_BUTOANE = 8;
 
-        // Configurarea ferestrei
+    public MainWindow(Utilizator utilizator) {
+
+        // Configuram fereastra principala
         setTitle("Gestiune Firma IT");
-
-        // Panoul principal realizat in GUI Designer
         setContentPane(mainPanel);
-
-        // Inchiderea aplicatiei
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Dimensiunea fixa a ferestrei
-        setSize(1100, 750);
-
-        // Impiedica marirea sau micsorarea ferestrei
-        setResizable(false);
-
-        // Pozitionarea in centrul ecranului
-        setLocationRelativeTo(null);
-
-        // Informatii temporare despre utilizator
+        // Afisam informatiile utilizatorului autentificat
         labelTitlu.setText("Gestiune Firma IT");
-        labelUtilizator.setText("Utilizator: admin");
-        labelRol.setText("Rol: Administrator");
+        labelUtilizator.setText(
+                "Utilizator: " + utilizator.getUsername()
+        );
 
-        // Configurarea butoanelor
+        // Verificam rolul utilizatorului
+        String rol = switch (utilizator.getIdRol()) {
+            case 1 -> "Administrator";
+            case 2 -> "Project Manager";
+            case 3 -> "Angajat";
+            case 4 -> "Client";
+            default -> "Necunoscut";
+        };
+
+        // Afisam rolul utilizatorului
+        labelRol.setText("Rol: " + rol);
+
+        // Configuram aspectul butoanelor
         JButton[] butoane = {
                 buttonDashboard,
                 buttonAngajati,
@@ -76,30 +83,35 @@ public class MainWindow extends JFrame {
 
         for (JButton buton : butoane) {
 
-            // Eliminarea conturului de focus
+            // Eliminam conturul de focus
             buton.setFocusPainted(false);
 
-            // Cursor de tip mana
+            // Schimbam cursorul cand trecem peste buton
             buton.setCursor(
                     Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
             );
         }
 
-        // Configurarea zonei de continut
-        // Evitam eroarea GridConstraints
+        // Afisam butoanele disponibile pentru rolul utilizatorului
+        configureazaMeniu(utilizator.getIdRol());
+
+        // Aranjam panourile si meniul
+        aranjeazaPanouri();
+        aranjeazaMeniu();
+
+        // Afisam mesajul temporar din zona centrala
+        contentPanel.removeAll();
         contentPanel.setLayout(new BorderLayout());
 
-        // Mesaj temporar afisat in zona centrala
         JLabel mesaj = new JLabel(
                 "Bine ai venit in aplicatia Gestiune Firma IT!",
                 SwingConstants.CENTER
         );
 
         mesaj.setFont(new Font("Arial", Font.BOLD, 20));
-
         contentPanel.add(mesaj, BorderLayout.CENTER);
 
-        // Actiune pentru butonul Deconectare
+        // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
 
             int alegere = JOptionPane.showConfirmDialog(
@@ -114,37 +126,193 @@ public class MainWindow extends JFrame {
                 // Inchidem fereastra principala
                 dispose();
 
-                // Revenim la fereastra de autentificare
+                // Revenim la autentificare
                 new LoginWindow().setVisible(true);
             }
         });
+
+        // Stabilim dimensiunea fixa a ferestrei
+        setSize(1100, 750);
+        setResizable(false);
+        setLocationRelativeTo(null);
     }
 
-    public static void main(String[] args) {
+    private void configureazaMeniu(int idRol) {
 
-        SwingUtilities.invokeLater(() -> {
+        // Ascundem initial butoanele
+        buttonAngajati.setVisible(false);
+        buttonDepartamente.setVisible(false);
+        buttonUtilizatori.setVisible(false);
+        buttonClienti.setVisible(false);
+        buttonProiecte.setVisible(false);
+        buttonSarcini.setVisible(false);
+        buttonPontaj.setVisible(false);
+        buttonLivrabile.setVisible(false);
+        buttonProbleme.setVisible(false);
+        buttonRapoarte.setVisible(false);
 
-            try {
+        // Aceste butoane sunt disponibile pentru toate rolurile
+        buttonDashboard.setVisible(true);
+        buttonDeconectare.setVisible(true);
 
-                // Activarea temei FlatLaf
-                UIManager.setLookAndFeel(new FlatLightLaf());
+        // Verificam rolul utilizatorului
+        switch (idRol) {
 
-                // Rotunjirea butoanelor
-                UIManager.put("Button.arc", 15);
+            case 1: // Administrator
+                buttonAngajati.setVisible(true);
+                buttonDepartamente.setVisible(true);
+                buttonUtilizatori.setVisible(true);
+                buttonClienti.setVisible(true);
+                buttonProiecte.setVisible(true);
+                buttonSarcini.setVisible(true);
+                buttonPontaj.setVisible(true);
+                buttonLivrabile.setVisible(true);
+                buttonProbleme.setVisible(true);
+                buttonRapoarte.setVisible(true);
+                break;
 
-                // Rotunjirea componentelor
-                UIManager.put("Component.arc", 15);
+            case 2: // Project Manager
+                buttonAngajati.setVisible(true);
+                buttonClienti.setVisible(true);
+                buttonProiecte.setVisible(true);
+                buttonSarcini.setVisible(true);
+                buttonPontaj.setVisible(true);
+                buttonLivrabile.setVisible(true);
+                buttonProbleme.setVisible(true);
+                buttonRapoarte.setVisible(true);
+                break;
 
-                // Rotunjirea campurilor de text
-                UIManager.put("TextComponent.arc", 15);
+            case 3: // Angajat
+                buttonProiecte.setVisible(true);
+                buttonSarcini.setVisible(true);
+                buttonPontaj.setVisible(true);
+                buttonProbleme.setVisible(true);
+                break;
 
-            } catch (Exception e) {
-                e.printStackTrace();
+            case 4: // Client
+                buttonProiecte.setVisible(true);
+                buttonLivrabile.setVisible(true);
+                buttonProbleme.setVisible(true);
+                break;
+
+            default:
+                // Rolul necunoscut nu primeste acces suplimentar
+                break;
+        }
+    }
+
+    private void aranjeazaPanouri() {
+
+        // Schimbam layout-ul panoului principal
+        mainPanel.removeAll();
+        mainPanel.setLayout(new BorderLayout());
+
+        // Pastram inaltimea header-ului
+        headerPanel.setPreferredSize(
+                new Dimension(0, INALTIME_HEADER)
+        );
+
+        // Pastram latimea meniului lateral
+        menuPanel.setPreferredSize(
+                new Dimension(LATIME_MENIU, 0)
+        );
+
+        // Cream zona pentru meniu si continut
+        JPanel bodyPanel = new JPanel(new BorderLayout());
+        bodyPanel.setBackground(mainPanel.getBackground());
+
+        bodyPanel.add(menuPanel, BorderLayout.WEST);
+        bodyPanel.add(contentPanel, BorderLayout.CENTER);
+
+        // Adaugam panourile in fereastra principala
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
+        mainPanel.add(bodyPanel, BorderLayout.CENTER);
+    }
+
+    private void aranjeazaMeniu() {
+
+        // Lista butoanelor din meniul lateral
+        JButton[] butoane = {
+                buttonDashboard,
+                buttonAngajati,
+                buttonDepartamente,
+                buttonUtilizatori,
+                buttonClienti,
+                buttonProiecte,
+                buttonSarcini,
+                buttonPontaj,
+                buttonLivrabile,
+                buttonProbleme,
+                buttonRapoarte
+        };
+
+        // Schimbam layout-ul meniului
+        menuPanel.removeAll();
+        menuPanel.setLayout(new BorderLayout());
+
+        // Cream panoul pentru butoanele din partea de sus
+        JPanel butoanePanel = new JPanel();
+        butoanePanel.setBackground(menuPanel.getBackground());
+
+        butoanePanel.setLayout(
+                new BoxLayout(butoanePanel, BoxLayout.Y_AXIS)
+        );
+
+        butoanePanel.setBorder(
+                BorderFactory.createEmptyBorder(8, 0, 0, 0)
+        );
+
+        // Adaugam doar butoanele vizibile
+        for (JButton buton : butoane) {
+
+            if (buton.isVisible()) {
+
+                // Pastram dimensiunea stabilita in formular
+                seteazaDimensiuneButon(buton);
+
+                // Centram butonul in meniul lateral
+                buton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+                butoanePanel.add(buton);
+
+                // Adaugam aceeasi distanta intre butoane
+                butoanePanel.add(
+                        Box.createVerticalStrut(SPATIU_BUTOANE)
+                );
             }
+        }
 
-            // Deschiderea ferestrei principale
-            MainWindow window = new MainWindow();
-            window.setVisible(true);
-        });
+        // Cream panoul pentru butonul Deconectare
+        JPanel deconectarePanel = new JPanel(
+                new FlowLayout(FlowLayout.CENTER, 0, 8)
+        );
+
+        deconectarePanel.setBackground(menuPanel.getBackground());
+
+        // Pastram dimensiunea butonului Deconectare
+        seteazaDimensiuneButon(buttonDeconectare);
+
+        deconectarePanel.add(buttonDeconectare);
+
+        // Butoanele raman sus, iar Deconectare jos
+        menuPanel.add(butoanePanel, BorderLayout.NORTH);
+        menuPanel.add(deconectarePanel, BorderLayout.SOUTH);
+
+        menuPanel.revalidate();
+        menuPanel.repaint();
+    }
+
+    private void seteazaDimensiuneButon(JButton buton) {
+
+        // Folosim dimensiunea de 325 x 40 din GUI Designer
+        Dimension dimensiune = new Dimension(
+                LATIME_BUTON,
+                INALTIME_BUTON
+        );
+
+        // Impiedicam modificarea dimensiunii
+        buton.setPreferredSize(dimensiune);
+        buton.setMinimumSize(dimensiune);
+        buton.setMaximumSize(dimensiune);
     }
 }

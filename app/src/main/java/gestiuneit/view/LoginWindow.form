@@ -57,7 +57,7 @@
           </grid>
         </constraints>
         <properties>
-          <background color="-14787329"/>
+          <background color="-15132132"/>
           <enabled value="true"/>
           <focusPainted value="false"/>
           <focusable value="false"/>
@@ -86,7 +86,7 @@
           </grid>
         </constraints>
         <properties>
-          <background color="-3474689"/>
+          <background color="-3617577"/>
           <enabled value="true"/>
           <focusPainted value="false"/>
           <focusable value="false"/>

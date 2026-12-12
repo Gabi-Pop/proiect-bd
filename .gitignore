@@ -7,7 +7,7 @@ target/
 *.iml
 
 # Configurari locale
-app/db.properties
+db.properties
 
 # Fisiere temporare
 *.log

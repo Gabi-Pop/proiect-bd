@@ -33,7 +33,7 @@ public class MainWindow extends JFrame {
     private JButton buttonRapoarte;
     private JButton buttonDeconectare;
 
-    // Dimensiunile stabilite in GUI Designer
+    // Dimensiunile stabilite pentru interfata
     private static final int LATIME_MENIU = 380;
     private static final int INALTIME_HEADER = 110;
     private static final int LATIME_BUTON = 325;
@@ -99,17 +99,38 @@ public class MainWindow extends JFrame {
         aranjeazaPanouri();
         aranjeazaMeniu();
 
-        // Afisam mesajul temporar din zona centrala
+        // Pregatim zona in care vor fi afisate paginile
         contentPanel.removeAll();
         contentPanel.setLayout(new BorderLayout());
 
-        JLabel mesaj = new JLabel(
-                "Bine ai venit in aplicatia Gestiune Firma IT!",
-                SwingConstants.CENTER
+        // Cream Dashboard-ul pentru utilizatorul autentificat
+        DashboardPanel dashboard = new DashboardPanel(utilizator);
+
+        // Afisam Dashboard-ul dupa autentificare
+        contentPanel.add(
+                dashboard.getDashboardPanel(),
+                BorderLayout.CENTER
         );
 
-        mesaj.setFont(new Font("Arial", Font.BOLD, 20));
-        contentPanel.add(mesaj, BorderLayout.CENTER);
+        contentPanel.revalidate();
+        contentPanel.repaint();
+
+        // Actiunea butonului Dashboard
+        buttonDashboard.addActionListener(e -> {
+
+            // Eliminam continutul afisat anterior
+            contentPanel.removeAll();
+
+            // Afisam Dashboard-ul
+            contentPanel.add(
+                    dashboard.getDashboardPanel(),
+                    BorderLayout.CENTER
+            );
+
+            // Actualizam zona de continut
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
 
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
@@ -267,7 +288,7 @@ public class MainWindow extends JFrame {
 
             if (buton.isVisible()) {
 
-                // Pastram dimensiunea stabilita in formular
+                // Pastram dimensiunea stabilita pentru butoane
                 seteazaDimensiuneButon(buton);
 
                 // Centram butonul in meniul lateral
@@ -304,7 +325,7 @@ public class MainWindow extends JFrame {
 
     private void seteazaDimensiuneButon(JButton buton) {
 
-        // Folosim dimensiunea de 325 x 40 din GUI Designer
+        // Folosim dimensiunea stabilita pentru butoane
         Dimension dimensiune = new Dimension(
                 LATIME_BUTON,
                 INALTIME_BUTON

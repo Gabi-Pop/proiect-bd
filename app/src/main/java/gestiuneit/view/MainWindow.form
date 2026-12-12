@@ -30,7 +30,7 @@
             </constraints>
             <properties>
               <font name="Consolas" size="36" style="1"/>
-              <foreground color="-983044"/>
+              <foreground color="-1"/>
               <text value="Gestiune FIrmă IT"/>
             </properties>
           </component>
@@ -116,6 +116,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Dashboard"/>
             </properties>
           </component>
@@ -139,6 +140,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Angajati"/>
             </properties>
           </component>
@@ -153,6 +155,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Departamente"/>
             </properties>
           </component>
@@ -167,6 +170,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Utilizatori"/>
             </properties>
           </component>
@@ -181,6 +185,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Clienti"/>
             </properties>
           </component>
@@ -195,6 +200,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Proiecte"/>
             </properties>
           </component>
@@ -209,6 +215,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Sarcini"/>
             </properties>
           </component>
@@ -223,6 +230,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Pontaj"/>
             </properties>
           </component>
@@ -237,6 +245,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Livrabile"/>
             </properties>
           </component>
@@ -251,6 +260,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Probleme Tehnice"/>
             </properties>
           </component>
@@ -265,6 +275,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Rapoarte"/>
             </properties>
           </component>
@@ -279,6 +290,7 @@
             <properties>
               <enabled value="true"/>
               <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
               <text value="Deconectare"/>
             </properties>
           </component>

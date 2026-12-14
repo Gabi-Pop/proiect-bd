@@ -106,6 +106,13 @@ public class MainWindow extends JFrame {
         // Cream Dashboard-ul pentru utilizatorul autentificat
         DashboardPanel dashboard = new DashboardPanel(utilizator);
 
+        // Cream panoul Angajati pentru rolurile care au acces
+        AngajatiPanel angajati = null;
+
+        if (utilizator.getIdRol() == 1 || utilizator.getIdRol() == 2) {
+            angajati = new AngajatiPanel(utilizator);
+        }
+
         // Afisam Dashboard-ul dupa autentificare
         contentPanel.add(
                 dashboard.getDashboardPanel(),
@@ -131,6 +138,28 @@ public class MainWindow extends JFrame {
             contentPanel.revalidate();
             contentPanel.repaint();
         });
+
+        // Actiunea butonului Angajati
+        if (angajati != null) {
+
+            AngajatiPanel panouAngajati = angajati;
+
+            buttonAngajati.addActionListener(e -> {
+
+                // Eliminam continutul afisat anterior
+                contentPanel.removeAll();
+
+                // Afisam panoul Angajati
+                contentPanel.add(
+                        panouAngajati.getAngajatiPanel(),
+                        BorderLayout.CENTER
+                );
+
+                // Actualizam zona de continut
+                contentPanel.revalidate();
+                contentPanel.repaint();
+            });
+        }
 
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
@@ -233,7 +262,6 @@ public class MainWindow extends JFrame {
                 new Dimension(0, INALTIME_HEADER)
         );
 
-        // Pastram latimea meniului lateral
         menuPanel.setPreferredSize(
                 new Dimension(LATIME_MENIU, 0)
         );

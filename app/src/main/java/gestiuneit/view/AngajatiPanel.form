@@ -21,7 +21,7 @@
         </properties>
       </component>
       <grid id="1c7fc" binding="filtrePanel" layout-manager="GridLayoutManager" row-count="1" column-count="4" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
-        <margin top="12" left="12" bottom="0" right="12"/>
+        <margin top="12" left="12" bottom="0" right="0"/>
         <constraints>
           <grid row="2" column="0" row-span="1" col-span="2" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -71,7 +71,7 @@
         </children>
       </grid>
       <grid id="df314" binding="actiuniPanel" layout-manager="GridLayoutManager" row-count="1" column-count="6" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
-        <margin top="12" left="12" bottom="12" right="12"/>
+        <margin top="12" left="12" bottom="12" right="0"/>
         <constraints>
           <grid row="3" column="0" row-span="1" col-span="2" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -175,12 +175,16 @@
         <constraints>
           <grid row="4" column="0" row-span="1" col-span="2" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
         <border type="none"/>
         <children>
           <component id="6786d" class="javax.swing.JTable" binding="tabelAngajati">
             <constraints/>
-            <properties/>
+            <properties>
+              <font size="14"/>
+            </properties>
           </component>
         </children>
       </scrollpane>

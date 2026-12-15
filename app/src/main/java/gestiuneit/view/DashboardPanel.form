@@ -172,13 +172,15 @@
         </constraints>
         <properties>
           <background color="-1"/>
-          <font name="Consolas" size="12"/>
+          <font name="Consolas" size="14"/>
         </properties>
         <border type="none"/>
         <children>
           <component id="f2595" class="javax.swing.JTable" binding="tabelActivitati">
             <constraints/>
-            <properties/>
+            <properties>
+              <font name="Consolas" size="14"/>
+            </properties>
           </component>
         </children>
       </scrollpane>

@@ -12,6 +12,12 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
+import javax.swing.table.TableColumnModel;
+
+import javax.swing.table.TableRowSorter;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class DashboardPanel {
 
     // Panourile create in GUI Designer
@@ -69,6 +75,49 @@ public class DashboardPanel {
         };
 
         tabelActivitati.setModel(model);
+
+        // Permitem sortarea activitatilor dupa fiecare coloana
+        tabelActivitati.setAutoCreateRowSorter(true);
+
+        // Obtinem obiectul responsabil pentru sortare
+        TableRowSorter<?> sorter =
+                (TableRowSorter<?>) tabelActivitati.getRowSorter();
+
+        // Stabilim formatul datei
+        DateTimeFormatter formatData =
+                DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+        // Sortam datele cronologic, nu alfabetic
+        sorter.setComparator(2, (data1, data2) -> {
+
+            LocalDate primaData = LocalDate.parse(
+                    data1.toString(), formatData
+            );
+
+            LocalDate aDouaData = LocalDate.parse(
+                    data2.toString(), formatData
+            );
+
+            return primaData.compareTo(aDouaData);
+        });
+
+        // Obtinem coloanele tabelului
+        TableColumnModel coloane = tabelActivitati.getColumnModel();
+
+        // Stabilim latimea coloanei Stare
+        coloane.getColumn(1).setMinWidth(140);
+        coloane.getColumn(1).setMaxWidth(140);
+        coloane.getColumn(1).setPreferredWidth(140);
+
+        // Stabilim latimea coloanei Data
+        coloane.getColumn(2).setMinWidth(125);
+        coloane.getColumn(2).setMaxWidth(125);
+        coloane.getColumn(2).setPreferredWidth(125);
+
+        // Folosim acelasi font pentru antet si continut
+        tabelActivitati.getTableHeader().setFont(
+                tabelActivitati.getFont()
+        );
 
         // Incarcam statisticile din baza de date
         incarcaStatistici(utilizator);

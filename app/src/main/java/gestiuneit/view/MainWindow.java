@@ -48,7 +48,6 @@ public class MainWindow extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Afisam informatiile utilizatorului autentificat
-        labelTitlu.setText("Gestiune Firma IT");
         labelUtilizator.setText(
                 "Utilizator: " + utilizator.getUsername()
         );
@@ -152,6 +151,29 @@ public class MainWindow extends JFrame {
                 // Afisam panoul Angajati
                 contentPanel.add(
                         panouAngajati.getAngajatiPanel(),
+                        BorderLayout.CENTER
+                );
+
+                // Actualizam zona de continut
+                contentPanel.revalidate();
+                contentPanel.repaint();
+            });
+        }
+
+        // Actiunea butonului Departamente
+        if (utilizator.getIdRol() == 1) {
+
+            buttonDepartamente.addActionListener(e -> {
+
+                // Cream panoul cu departamente
+                DepartamentePanel departamente = new DepartamentePanel();
+
+                // Eliminam continutul afisat anterior
+                contentPanel.removeAll();
+
+                // Afisam panoul Departamente
+                contentPanel.add(
+                        departamente.getDepartamentePanel(),
                         BorderLayout.CENTER
                 );
 

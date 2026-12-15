@@ -3,7 +3,7 @@
   <grid id="27dc6" binding="mainPanel" layout-manager="GridLayoutManager" row-count="2" column-count="4" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
     <margin top="0" left="0" bottom="0" right="0"/>
     <constraints>
-      <xy x="20" y="20" width="852" height="635"/>
+      <xy x="20" y="20" width="1104" height="698"/>
     </constraints>
     <properties>
       <background color="-14474461"/>
@@ -31,7 +31,7 @@
             <properties>
               <font name="Consolas" size="36" style="1"/>
               <foreground color="-1"/>
-              <text value="Gestiune FIrmă IT"/>
+              <text value="Gestiune Firmă IT"/>
             </properties>
           </component>
           <hspacer id="73ca0">

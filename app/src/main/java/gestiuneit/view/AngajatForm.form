@@ -19,6 +19,7 @@
           </grid>
         </constraints>
         <properties>
+          <font name="Consolas" size="14"/>
           <text value=""/>
         </properties>
       </component>
@@ -30,7 +31,9 @@
             <maximum-size width="150" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="ba56d" class="javax.swing.JTextField" binding="textFunctie">
         <constraints>
@@ -40,7 +43,9 @@
             <maximum-size width="150" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="53e02" class="javax.swing.JTextField" binding="textPrenume">
         <constraints>
@@ -50,7 +55,9 @@
             <maximum-size width="150" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="66f6e" class="javax.swing.JTextField" binding="textTelefon">
         <constraints>
@@ -60,7 +67,9 @@
             <maximum-size width="150" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="3e668" class="javax.swing.JTextField" binding="textDataAngajarii">
         <constraints>
@@ -70,7 +79,9 @@
             <maximum-size width="150" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="63051" class="javax.swing.JComboBox" binding="comboDepartament">
         <constraints>
@@ -80,7 +91,9 @@
             <maximum-size width="-1" height="35"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
       </component>
       <component id="7be93" class="javax.swing.JLabel">
         <constraints>

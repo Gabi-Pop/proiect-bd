@@ -183,6 +183,29 @@ public class MainWindow extends JFrame {
             });
         }
 
+        // Actiunea butonului Utilizatori
+        if (utilizator.getIdRol() == 1) {
+
+            buttonUtilizatori.addActionListener(e -> {
+
+                // Cream panoul cu utilizatori
+                UtilizatoriPanel utilizatoriPanel = new UtilizatoriPanel(utilizator);
+
+                // Eliminam continutul afisat anterior
+                contentPanel.removeAll();
+
+                // Afisam panoul Utilizatori
+                contentPanel.add(
+                        utilizatoriPanel.getUtilizatoriPanel(),
+                        BorderLayout.CENTER
+                );
+
+                // Actualizam zona de continut
+                contentPanel.revalidate();
+                contentPanel.repaint();
+            });
+        }
+
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
 

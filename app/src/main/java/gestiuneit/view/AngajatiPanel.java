@@ -77,8 +77,11 @@ public class AngajatiPanel {
         buttonModifica.setVisible(esteAdministrator);
         buttonSterge.setVisible(esteAdministrator);
 
-        // Incarcam angajatii reali din PostgreSQL
-        textCautare.setText("");
+        // Adaugam un text ajutator pentru cautare
+        textCautare.putClientProperty(
+                "JTextField.placeholderText",
+                "Caută dupa nume..."
+        );
         incarcaAngajati();
 
         // Cautam dupa nume si prenume

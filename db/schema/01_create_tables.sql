@@ -48,6 +48,7 @@ CREATE TABLE utilizator (
     id_client INTEGER UNIQUE
 );
 
+
 CREATE TABLE proiect (
     id_proiect INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     denumire VARCHAR(100) NOT NULL,
@@ -55,10 +56,13 @@ CREATE TABLE proiect (
     data_inceput DATE,
     data_final DATE,
     buget DECIMAL(12,2),
-    stare VARCHAR(30) DEFAULT 'planificat',
+    stare VARCHAR(30) NOT NULL DEFAULT 'planificat',
+    data_solicitare TIMESTAMP,
+    motiv_respingere TEXT,
     id_client INTEGER NOT NULL,
-    id_manager INTEGER NOT NULL
+    id_manager INTEGER
 );
+
 
 CREATE TABLE alocare (
     id_angajat INTEGER NOT NULL, 

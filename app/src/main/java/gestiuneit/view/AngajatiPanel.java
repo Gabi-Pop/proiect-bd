@@ -9,13 +9,13 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import java.awt.Window;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.awt.Window;
 
 public class AngajatiPanel {
 
@@ -78,11 +78,16 @@ public class AngajatiPanel {
         buttonModifica.setVisible(esteAdministrator);
         buttonSterge.setVisible(esteAdministrator);
 
-        // Adaugam un text ajutator pentru cautare
-        textCautare.putClientProperty(
-                "JTextField.placeholderText",
-                "Caută dupa nume..."
-        );
+        // Activam butoanele dupa selectia unui rand
+        tabelAngajati.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizeazaButoane();
+            }
+        });
+        actualizeazaButoane();
+
+        // Incarcam angajatii reali din PostgreSQL
+        textCautare.setText("");
         incarcaAngajati();
 
         // Cautam dupa nume si prenume
@@ -134,6 +139,13 @@ public class AngajatiPanel {
         buttonReimprospatare.addActionListener(e -> incarcaAngajati());
     }
 
+    private void actualizeazaButoane() {
+        boolean selectat = tabelAngajati.getSelectedRow() >= 0;
+        buttonModifica.setEnabled(esteAdministrator && selectat);
+        buttonSterge.setEnabled(esteAdministrator && selectat);
+        buttonDetalii.setEnabled(selectat);
+    }
+
     private void incarcaAngajati() {
         try {
             List<Object[]> angajati = angajatDAO.obtineAngajati();
@@ -163,6 +175,8 @@ public class AngajatiPanel {
             }
 
             aplicaFiltre();
+            tabelAngajati.clearSelection();
+            actualizeazaButoane();
         } catch (SQLException ex) {
             afiseazaEroare(ex);
         }
@@ -205,78 +219,45 @@ public class AngajatiPanel {
         return ((Number) model.getValueAt(randModel, 0)).intValue();
     }
 
-
     private void deschideFormular(Angajat angajatExistent) {
-
         try {
-
-            // Incarcam departamentele
             List<AngajatDAO.DepartamentOptiune> departamente =
                     angajatDAO.obtineDepartamente();
 
             if (departamente.isEmpty()) {
-
                 afiseazaMesaj("Adauga mai intai un departament.");
                 return;
             }
 
-            // Obtinem fereastra principala
-            Window fereastraParinte =
-                    SwingUtilities.getWindowAncestor(angajatiPanel);
-
-            // Deschidem formularul
+            // Pastram dialogul propriu pentru adaugare si modificare
+            Window parinte = SwingUtilities.getWindowAncestor(angajatiPanel);
             AngajatForm formular = new AngajatForm(
-                    fereastraParinte,
-                    departamente,
-                    angajatExistent
+                    parinte, departamente, angajatExistent
             );
-
             formular.setVisible(true);
 
-            // Citim datele validate
             Angajat angajat = formular.getAngajatSalvat();
-
-            // Oprim operatia daca formularul a fost anulat
             if (angajat == null) {
                 return;
             }
 
             if (angajatExistent == null) {
-
-                // Adaugam angajatul
                 angajatDAO.adaugaAngajat(angajat);
-
-            } else {
-
-                // Modificam datele angajatului
-                boolean modificat =
-                        angajatDAO.modificaAngajat(angajat);
-
-                if (!modificat) {
-
-                    afiseazaMesaj(
-                            "Angajatul nu mai exista in baza de date."
-                    );
-
-                    incarcaAngajati();
-                    return;
-                }
+            } else if (!angajatDAO.modificaAngajat(angajat)) {
+                afiseazaMesaj("Angajatul nu mai exista in baza de date.");
+                incarcaAngajati();
+                return;
             }
 
-            // Actualizam tabelul
             incarcaAngajati();
+            afiseazaMesaj(angajatExistent == null
+                    ? "Angajatul a fost adaugat."
+                    : "Datele angajatului au fost modificate.");
 
-            afiseazaMesaj(
-                    angajatExistent == null
-                            ? "Angajatul a fost adaugat."
-                            : "Datele angajatului au fost modificate."
-            );
-
-        } catch (SQLException e) {
-            afiseazaEroare(e);
+        } catch (SQLException ex) {
+            afiseazaEroare(ex);
         }
     }
-
 
     private void stergeAngajatSelectat() {
         int id = obtineIdAngajatSelectat();

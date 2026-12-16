@@ -68,8 +68,16 @@ public class ClientiPanel {
         buttonModifica.setVisible(esteAdministrator);
         buttonSterge.setVisible(esteAdministrator);
 
+        // Actualizam butoanele la schimbarea selectiei
+        tabelClienti.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizeazaButoane();
+            }
+        });
+        actualizeazaButoane();
+
         textCautare.putClientProperty(
-                "JTextField.placeholderText", "Caută după denumire..."
+                "JTextField.placeholderText", "Cauta dupa denumire..."
         );
 
         textCautare.getDocument().addDocumentListener(new DocumentListener() {
@@ -118,6 +126,13 @@ public class ClientiPanel {
         incarcaClienti();
     }
 
+    private void actualizeazaButoane() {
+        boolean selectat = tabelClienti.getSelectedRow() >= 0;
+        buttonModifica.setEnabled(esteAdministrator && selectat);
+        buttonSterge.setEnabled(esteAdministrator && selectat);
+        buttonDetalii.setEnabled(selectat);
+    }
+
     private void incarcaClienti() {
         try {
             // Citim clientii din baza de date
@@ -129,6 +144,8 @@ public class ClientiPanel {
             }
 
             aplicaFiltru();
+            tabelClienti.clearSelection();
+            actualizeazaButoane();
         } catch (SQLException e) {
             afiseazaEroare(e);
         }

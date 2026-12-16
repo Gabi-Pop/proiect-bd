@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 public class DepartamentePanel {
 
-    // Componentele din GUI Designer
+    // Componentele create in GUI Designer
     private JPanel departamentePanel;
     private JLabel labelTitlu;
     private JLabel labelSubtitlu;
@@ -35,12 +35,15 @@ public class DepartamentePanel {
     private JScrollPane scrollDepartamente;
     private JTable tabelDepartamente;
 
+    // Obiectul pentru sortarea si filtrarea tabelului
     private TableRowSorter<DefaultTableModel> sorter;
+
+    // Obiectul pentru accesarea bazei de date
     private final DepartamentDAO departamentDAO = new DepartamentDAO();
 
     public DepartamentePanel() {
 
-        // Configuram modelul tabelului
+        // Pregatim tabelul cu departamente
         DefaultTableModel model = new DefaultTableModel(
                 new String[]{"ID", "Denumire", "Nr. angajati"}, 0
         ) {
@@ -55,24 +58,27 @@ public class DepartamentePanel {
             }
         };
 
+        // Asociem modelul cu tabelul
         tabelDepartamente.setModel(model);
 
-        // Configuram sortarea si filtrarea
+        // Permitem sortarea si filtrarea departamentelor
         sorter = new TableRowSorter<>(model);
         tabelDepartamente.setRowSorter(sorter);
 
-        // Stabilim dimensiunile coloanelor
+        // Obtinem coloanele tabelului
         TableColumnModel coloane = tabelDepartamente.getColumnModel();
 
+        // Stabilim latimea coloanei ID
         coloane.getColumn(0).setMinWidth(60);
         coloane.getColumn(0).setMaxWidth(60);
         coloane.getColumn(0).setPreferredWidth(60);
 
+        // Stabilim latimea coloanei Nr. angajati
         coloane.getColumn(2).setMinWidth(140);
         coloane.getColumn(2).setMaxWidth(140);
         coloane.getColumn(2).setPreferredWidth(140);
 
-        // Aliniem ID-ul la stanga
+        // Aliniem valorile ID la stanga
         DefaultTableCellRenderer aliniereStanga =
                 new DefaultTableCellRenderer();
 
@@ -80,7 +86,7 @@ public class DepartamentePanel {
 
         coloane.getColumn(0).setCellRenderer(aliniereStanga);
 
-        // Pastram fontul tabelului si pentru antet
+        // Folosim pentru antet fontul ales in GUI Designer
         tabelDepartamente.getTableHeader().setFont(
                 tabelDepartamente.getFont()
         );
@@ -90,13 +96,21 @@ public class DepartamentePanel {
                 ListSelectionModel.SINGLE_SELECTION
         );
 
-        // Configuram campul de cautare
+        // Actualizam butoanele la schimbarea selectiei
+        tabelDepartamente.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizeazaButoane();
+            }
+        });
+        actualizeazaButoane();
+
+        // Afisam textul ajutator pentru cautare
         textCautare.putClientProperty(
                 "JTextField.placeholderText",
-                "Caută departament..."
+                "Cauta departament..."
         );
 
-        // Filtram tabelul la modificarea textului
+        // Actualizam tabelul cand utilizatorul scrie
         textCautare.getDocument().addDocumentListener(
                 new DocumentListener() {
 
@@ -117,56 +131,74 @@ public class DepartamentePanel {
                 }
         );
 
-        // Incarcam departamentele
+        // Incarcam departamentele din PostgreSQL
         incarcaDepartamente();
 
-        // Actiunile butoanelor
+        // Actiunea butonului Adauga
         buttonAdauga.addActionListener(e -> adaugaDepartament());
+
+        // Actiunea butonului Modifica
         buttonModifica.addActionListener(e -> modificaDepartament());
+
+        // Actiunea butonului Sterge
         buttonSterge.addActionListener(e -> stergeDepartament());
+
+        // Actiunea butonului Reimprospatare
         buttonReimprospatare.addActionListener(e -> incarcaDepartamente());
+    }
+
+    private void actualizeazaButoane() {
+        boolean selectat = tabelDepartamente.getSelectedRow() >= 0;
+        buttonModifica.setEnabled(selectat);
+        buttonSterge.setEnabled(selectat);
     }
 
     private void aplicaFiltru() {
 
+        // Obtinem textul introdus pentru cautare
         String cautare = textCautare.getText().trim();
 
-        // Eliminam filtrul daca nu exista text
+        // Afisam toate departamentele daca nu exista cautare
         if (cautare.isEmpty()) {
             sorter.setRowFilter(null);
+            actualizeazaButoane();
             return;
         }
 
-        // Cautam dupa denumirea departamentului
+        // Filtram departamentele dupa denumire
         sorter.setRowFilter(
                 RowFilter.regexFilter(
                         "(?iu)" + Pattern.quote(cautare),
                         1
                 )
         );
+        actualizeazaButoane();
     }
 
     private void incarcaDepartamente() {
 
         try {
 
-            // Citim departamentele din baza de date
+            // Obtinem departamentele din PostgreSQL
             List<Object[]> departamente =
                     departamentDAO.obtineDepartamente();
 
+            // Obtinem modelul tabelului
             DefaultTableModel model =
                     (DefaultTableModel) tabelDepartamente.getModel();
 
-            // Golim tabelul
+            // Eliminam datele afisate anterior
             model.setRowCount(0);
 
-            // Adaugam departamentele
+            // Adaugam departamentele in tabel
             for (Object[] departament : departamente) {
                 model.addRow(departament);
             }
 
             // Pastram filtrul de cautare
             aplicaFiltru();
+            tabelDepartamente.clearSelection();
+            actualizeazaButoane();
 
         } catch (SQLException e) {
             afiseazaEroare(e);
@@ -175,18 +207,19 @@ public class DepartamentePanel {
 
     private void adaugaDepartament() {
 
+        // Solicitam denumirea noului departament
         String denumire = cereDenumire(
                 "Adauga departament", ""
         );
 
-        // Verificam daca introducerea a fost anulata
+        // Verificam daca utilizatorul a anulat
         if (denumire == null) {
             return;
         }
 
         try {
 
-            // Verificam daca denumirea este deja folosita
+            // Verificam daca denumirea exista deja
             if (departamentDAO.existaDenumire(denumire, -1)) {
 
                 JOptionPane.showMessageDialog(
@@ -199,7 +232,7 @@ public class DepartamentePanel {
                 return;
             }
 
-            // Salvam departamentul
+            // Adaugam departamentul in baza de date
             departamentDAO.adaugaDepartament(denumire);
 
             JOptionPane.showMessageDialog(
@@ -207,6 +240,7 @@ public class DepartamentePanel {
                     "Departamentul a fost adaugat cu succes!"
             );
 
+            // Actualizam tabelul
             incarcaDepartamente();
 
         } catch (SQLException e) {
@@ -216,19 +250,21 @@ public class DepartamentePanel {
 
     private void modificaDepartament() {
 
+        // Verificam daca exista un departament selectat
         int rand = obtineRandSelectat();
 
         if (rand == -1) {
             return;
         }
 
-        // Citim departamentul selectat
+        // Obtinem datele departamentului selectat
         DefaultTableModel model =
                 (DefaultTableModel) tabelDepartamente.getModel();
 
         int idDepartament = (int) model.getValueAt(rand, 0);
         String denumireVeche = model.getValueAt(rand, 1).toString();
 
+        // Solicitam noua denumire
         String denumireNoua = cereDenumire(
                 "Modifica departament",
                 denumireVeche
@@ -240,7 +276,7 @@ public class DepartamentePanel {
 
         try {
 
-            // Verificam daca noua denumire exista deja
+            // Verificam daca denumirea este deja folosita
             if (departamentDAO.existaDenumire(
                     denumireNoua, idDepartament)) {
 
@@ -254,7 +290,7 @@ public class DepartamentePanel {
                 return;
             }
 
-            // Actualizam departamentul
+            // Modificam departamentul
             boolean modificat = departamentDAO.modificaDepartament(
                     idDepartament, denumireNoua
             );
@@ -276,6 +312,7 @@ public class DepartamentePanel {
                 );
             }
 
+            // Actualizam tabelul
             incarcaDepartamente();
 
         } catch (SQLException e) {
@@ -285,13 +322,14 @@ public class DepartamentePanel {
 
     private void stergeDepartament() {
 
+        // Verificam daca exista un departament selectat
         int rand = obtineRandSelectat();
 
         if (rand == -1) {
             return;
         }
 
-        // Citim datele departamentului selectat
+        // Obtinem datele departamentului
         DefaultTableModel model =
                 (DefaultTableModel) tabelDepartamente.getModel();
 
@@ -299,7 +337,7 @@ public class DepartamentePanel {
         String denumire = model.getValueAt(rand, 1).toString();
         int nrAngajati = (int) model.getValueAt(rand, 2);
 
-        // Nu stergem departamentele care au angajati
+        // Nu permitem stergerea departamentelor cu angajati
         if (nrAngajati > 0) {
 
             JOptionPane.showMessageDialog(
@@ -313,7 +351,7 @@ public class DepartamentePanel {
             return;
         }
 
-        // Cerem confirmarea stergerii
+        // Solicitam confirmarea utilizatorului
         int alegere = JOptionPane.showConfirmDialog(
                 departamentePanel,
                 "Sigur doresti sa stergi departamentul \"" + denumire + "\"?",
@@ -348,6 +386,7 @@ public class DepartamentePanel {
                 );
             }
 
+            // Actualizam tabelul
             incarcaDepartamente();
 
         } catch (SQLException e) {
@@ -357,9 +396,9 @@ public class DepartamentePanel {
 
     private int obtineRandSelectat() {
 
+        // Obtinem randul selectat din tabel
         int rand = tabelDepartamente.getSelectedRow();
 
-        // Verificam daca a fost selectat un departament
         if (rand == -1) {
 
             JOptionPane.showMessageDialog(
@@ -372,12 +411,13 @@ public class DepartamentePanel {
             return -1;
         }
 
-        // Obtinem pozitia randului din model
+        // Convertim randul pentru a obtine datele corecte
         return tabelDepartamente.convertRowIndexToModel(rand);
     }
 
     private String cereDenumire(String titlu, String valoareInitiala) {
 
+        // Afisam dialogul pentru introducerea denumirii
         String denumire = (String) JOptionPane.showInputDialog(
                 departamentePanel,
                 "Denumirea departamentului:",
@@ -388,13 +428,14 @@ public class DepartamentePanel {
                 valoareInitiala
         );
 
+        // Verificam daca utilizatorul a anulat
         if (denumire == null) {
             return null;
         }
 
         denumire = denumire.trim();
 
-        // Verificam lungimea denumirii
+        // Verificam daca denumirea este valida
         if (denumire.isEmpty() || denumire.length() > 100) {
 
             JOptionPane.showMessageDialog(
@@ -412,6 +453,7 @@ public class DepartamentePanel {
 
     private void afiseazaEroare(SQLException e) {
 
+        // Afisam eroarea aparuta la accesarea bazei de date
         JOptionPane.showMessageDialog(
                 departamentePanel,
                 "A aparut o eroare la baza de date!\n" + e.getMessage(),
@@ -420,6 +462,7 @@ public class DepartamentePanel {
         );
     }
 
+    // Returnam panoul pentru afisarea in MainWindow
     public JPanel getDepartamentePanel() {
         return departamentePanel;
     }

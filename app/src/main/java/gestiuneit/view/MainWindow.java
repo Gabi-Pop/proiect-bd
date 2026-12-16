@@ -220,6 +220,23 @@ public class MainWindow extends JFrame {
             });
         }
 
+        // Deschidem sectiunea Proiecte
+        buttonProiecte.addActionListener(e -> {
+
+            ProiectPanel panel = new ProiectPanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+
+            contentPanel.add(
+                    panel.getProiectePanel(),
+                    BorderLayout.CENTER
+            );
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
 

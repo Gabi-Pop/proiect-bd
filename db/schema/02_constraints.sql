@@ -45,8 +45,40 @@ ALTER TABLE proiect ADD CONSTRAINT ck_proiect_buget
 	CHECK (buget >= 0);
 ALTER TABLE proiect ADD CONSTRAINT ck_proiect_date 
 	CHECK (data_final >= data_inceput);
+
+-- Verificam starile permise ale proiectelor
 ALTER TABLE proiect ADD CONSTRAINT ck_proiect_stare
-	CHECK (stare IN ('planificat', 'in_lucru', 'finalizat', 'anulat'));
+    CHECK (
+        stare IS NOT NULL
+            AND stare IN (
+                          'in_asteptare',
+                          'planificat',
+                          'in_lucru',
+                          'finalizat',
+                          'anulat',
+                          'respins'
+            )
+        );
+
+-- Proiectele aprobate trebuie sa aiba manager
+ALTER TABLE proiect ADD CONSTRAINT ck_proiect_manager_obligatoriu
+    CHECK (
+        (
+            stare IN ('in_asteptare', 'respins')
+                AND id_manager IS NULL
+            )
+            OR
+        (
+            stare IN (
+                      'planificat',
+                      'in_lucru',
+                      'finalizat',
+                      'anulat'
+                )
+                AND id_manager IS NOT NULL
+            )
+        );
+
 
 ALTER TABLE livrabil ADD CONSTRAINT ck_livrabil_stare
 	CHECK (stare IN ('in_pregatire', 'predat', 'respins'));

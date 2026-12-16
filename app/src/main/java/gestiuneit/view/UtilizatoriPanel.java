@@ -71,8 +71,16 @@ public class UtilizatoriPanel {
         tabelUtilizatori.setRowSorter(sorter);
         tabelUtilizatori.getTableHeader().setFont(tabelUtilizatori.getFont());
 
+        // Actualizam butoanele la schimbarea selectiei
+        tabelUtilizatori.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizeazaButoane();
+            }
+        });
+        actualizeazaButoane();
+
         textCautare.putClientProperty(
-                "JTextField.placeholderText", "Caută după username..."
+                "JTextField.placeholderText", "Cauta dupa username..."
         );
 
         textCautare.getDocument().addDocumentListener(new DocumentListener() {
@@ -104,6 +112,22 @@ public class UtilizatoriPanel {
         incarcaUtilizatori();
     }
 
+    private void actualizeazaButoane() {
+        int rand = tabelUtilizatori.getSelectedRow();
+        boolean selectat = rand >= 0;
+        boolean contPropriu = false;
+
+        if (selectat) {
+            int randModel = tabelUtilizatori.convertRowIndexToModel(rand);
+            int id = ((Number) model.getValueAt(randModel, 0)).intValue();
+            contPropriu = id == idAdministrator;
+        }
+
+        buttonModifica.setEnabled(selectat && !contPropriu);
+        buttonReseteazaParola.setEnabled(selectat);
+        buttonSterge.setEnabled(selectat && !contPropriu);
+    }
+
     private void incarcaUtilizatori() {
         try {
             List<Object[]> utilizatori = utilizatorDAO.obtineUtilizatori();
@@ -131,6 +155,8 @@ public class UtilizatoriPanel {
             }
 
             aplicaFiltre();
+            tabelUtilizatori.clearSelection();
+            actualizeazaButoane();
 
         } catch (SQLException e) {
             afiseazaEroare(e);

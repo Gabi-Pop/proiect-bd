@@ -15,6 +15,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.awt.Window;
 
 public class AngajatiPanel {
 
@@ -204,59 +205,78 @@ public class AngajatiPanel {
         return ((Number) model.getValueAt(randModel, 0)).intValue();
     }
 
+
     private void deschideFormular(Angajat angajatExistent) {
+
         try {
+
+            // Incarcam departamentele
             List<AngajatDAO.DepartamentOptiune> departamente =
                     angajatDAO.obtineDepartamente();
 
             if (departamente.isEmpty()) {
+
                 afiseazaMesaj("Adauga mai intai un departament.");
                 return;
             }
 
-            AngajatForm formular = new AngajatForm(departamente, angajatExistent);
-            String titlu = angajatExistent == null
-                    ? "Adauga angajat" : "Modifica angajat";
+            // Obtinem fereastra principala
+            Window fereastraParinte =
+                    SwingUtilities.getWindowAncestor(angajatiPanel);
 
-            while (true) {
-                // Afisam formularul construit in GUI Designer
-                int alegere = JOptionPane.showConfirmDialog(
-                        angajatiPanel,
-                        formular.getFormularPanel(),
-                        titlu,
-                        JOptionPane.OK_CANCEL_OPTION,
-                        JOptionPane.PLAIN_MESSAGE
-                );
+            // Deschidem formularul
+            AngajatForm formular = new AngajatForm(
+                    fereastraParinte,
+                    departamente,
+                    angajatExistent
+            );
 
-                if (alegere != JOptionPane.OK_OPTION) {
-                    return;
-                }
+            formular.setVisible(true);
 
-                try {
-                    // Validam si salvam informatiile introduse
-                    Angajat angajat = formular.citesteDate();
-                    if (angajatExistent == null) {
-                        angajatDAO.adaugaAngajat(angajat);
-                    } else if (!angajatDAO.modificaAngajat(angajat)) {
-                        afiseazaMesaj("Angajatul nu mai exista in baza de date.");
-                        incarcaAngajati();
-                        return;
-                    }
+            // Citim datele validate
+            Angajat angajat = formular.getAngajatSalvat();
+
+            // Oprim operatia daca formularul a fost anulat
+            if (angajat == null) {
+                return;
+            }
+
+            if (angajatExistent == null) {
+
+                // Adaugam angajatul
+                angajatDAO.adaugaAngajat(angajat);
+
+            } else {
+
+                // Modificam datele angajatului
+                boolean modificat =
+                        angajatDAO.modificaAngajat(angajat);
+
+                if (!modificat) {
+
+                    afiseazaMesaj(
+                            "Angajatul nu mai exista in baza de date."
+                    );
 
                     incarcaAngajati();
-                    afiseazaMesaj(angajatExistent == null
-                            ? "Angajatul a fost adaugat."
-                            : "Datele angajatului au fost modificate.");
                     return;
-                } catch (IllegalArgumentException ex) {
-                    // Permitem corectarea campurilor fara a pierde datele
-                    afiseazaMesaj(ex.getMessage());
                 }
             }
-        } catch (SQLException ex) {
-            afiseazaEroare(ex);
+
+            // Actualizam tabelul
+            incarcaAngajati();
+
+            afiseazaMesaj(
+                    angajatExistent == null
+                            ? "Angajatul a fost adaugat."
+                            : "Datele angajatului au fost modificate."
+            );
+
+        } catch (SQLException e) {
+            afiseazaEroare(e);
         }
     }
+
 
     private void stergeAngajatSelectat() {
         int id = obtineIdAngajatSelectat();

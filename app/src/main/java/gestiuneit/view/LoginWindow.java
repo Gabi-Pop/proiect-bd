@@ -117,13 +117,13 @@ public class LoginWindow extends JFrame {
             }
         });
 
-        // Actiunea butonului Creare cont
+        // Deschidem formularul de inregistrare
         creareCont.addActionListener(e -> {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Formularul de creare cont va fi implementat ulterior."
-            );
+            InregistrareClientForm formular =
+                    new InregistrareClientForm(this);
+
+            formular.setVisible(true);
         });
     }
 

@@ -72,7 +72,7 @@ public class UtilizatoriPanel {
         tabelUtilizatori.getTableHeader().setFont(tabelUtilizatori.getFont());
 
         textCautare.putClientProperty(
-                "JTextField.placeholderText", "Cauta dupa username..."
+                "JTextField.placeholderText", "Caută după username..."
         );
 
         textCautare.getDocument().addDocumentListener(new DocumentListener() {

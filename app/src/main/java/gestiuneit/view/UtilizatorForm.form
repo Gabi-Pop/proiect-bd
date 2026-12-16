@@ -23,19 +23,19 @@
           <text value="Creează Cont"/>
         </properties>
       </component>
-      <component id="8e67b" class="javax.swing.JLabel">
+      <component id="8e67b" class="javax.swing.JLabel" binding="labelAsociere">
         <constraints>
-          <grid row="1" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+          <grid row="3" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
           <font name="Consolas" size="16"/>
           <foreground color="-16777216"/>
-          <text value="Angajat"/>
+          <text value="Angajat / Client"/>
         </properties>
       </component>
-      <component id="f3cab" class="javax.swing.JComboBox" binding="comboAngajat">
+      <component id="f3cab" class="javax.swing.JComboBox" binding="comboAsociere">
         <constraints>
-          <grid row="2" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
+          <grid row="4" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
             <minimum-size width="250" height="35"/>
             <preferred-size width="250" height="35"/>
             <maximum-size width="250" height="35"/>
@@ -47,7 +47,7 @@
       </component>
       <component id="b1aae" class="javax.swing.JTextField" binding="textUsername">
         <constraints>
-          <grid row="4" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+          <grid row="6" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
             <minimum-size width="250" height="35"/>
             <preferred-size width="250" height="35"/>
             <maximum-size width="250" height="35"/>
@@ -60,22 +60,12 @@
       </component>
       <component id="e42a7" class="javax.swing.JLabel">
         <constraints>
-          <grid row="3" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
-        </constraints>
-        <properties>
-          <font name="Consolas" size="16"/>
-          <foreground color="-16777216"/>
-          <text value="Username"/>
-        </properties>
-      </component>
-      <component id="2269f" class="javax.swing.JLabel">
-        <constraints>
           <grid row="5" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
           <font name="Consolas" size="16"/>
           <foreground color="-16777216"/>
-          <text value="Rol"/>
+          <text value="Username"/>
         </properties>
       </component>
       <component id="5b044" class="javax.swing.JPasswordField" binding="textParola">
@@ -118,18 +108,6 @@
           <text value="Confirmare parolă"/>
         </properties>
       </component>
-      <component id="fa737" class="javax.swing.JComboBox" binding="comboRol">
-        <constraints>
-          <grid row="6" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
-            <minimum-size width="250" height="35"/>
-            <preferred-size width="250" height="35"/>
-            <maximum-size width="250" height="35"/>
-          </grid>
-        </constraints>
-        <properties>
-          <font name="Consolas" size="16"/>
-        </properties>
-      </component>
       <component id="52de7" class="javax.swing.JButton" binding="buttonSalveaza">
         <constraints>
           <grid row="11" column="2" row-span="1" col-span="2" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
@@ -163,6 +141,28 @@
           <font name="Consolas" size="16"/>
           <foreground color="-16777216"/>
           <text value="Anulează"/>
+        </properties>
+      </component>
+      <component id="3b1ec" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Consolas" size="16"/>
+          <foreground color="-16777216"/>
+          <text value="Rol"/>
+        </properties>
+      </component>
+      <component id="5a34" class="javax.swing.JComboBox" binding="comboRol">
+        <constraints>
+          <grid row="2" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
+            <minimum-size width="250" height="35"/>
+            <preferred-size width="250" height="35"/>
+            <maximum-size width="250" height="35"/>
+          </grid>
+        </constraints>
+        <properties>
+          <font name="Consolas" size="16"/>
         </properties>
       </component>
     </children>

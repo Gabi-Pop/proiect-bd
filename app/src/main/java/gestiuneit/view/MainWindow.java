@@ -206,6 +206,20 @@ public class MainWindow extends JFrame {
             });
         }
 
+        // Deschidem sectiunea Clienti
+        if (utilizator.getIdRol() == 1 || utilizator.getIdRol() == 2) {
+
+            buttonClienti.addActionListener(e -> {
+
+                ClientiPanel clienti = new ClientiPanel(utilizator);
+
+                contentPanel.removeAll();
+                contentPanel.add(clienti.getClientiPanel(), BorderLayout.CENTER);
+                contentPanel.revalidate();
+                contentPanel.repaint();
+            });
+        }
+
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
 

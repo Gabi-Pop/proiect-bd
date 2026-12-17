@@ -1,24 +1,27 @@
+
 package gestiuneit;
 
-import gestiuneit.config.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.SQLException;
+import com.formdev.flatlaf.FlatLightLaf;
+import gestiuneit.view.LoginWindow;
+
+import javax.swing.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        try (Connection connection = DatabaseConnection.getConnection()) {
+        SwingUtilities.invokeLater(() -> {
 
-            System.out.println("Conexiune realizata cu succes!");
-            System.out.println("Baza de date: " +
-                    connection.getCatalog());
+            // Configuram aspectul aplicatiei
+            FlatLightLaf.setup();
 
-        } catch (SQLException e) {
+            UIManager.put("Button.arc", 15);
+            UIManager.put("TextComponent.arc", 15);
 
-            System.out.println("Eroare la conectarea cu baza de date!");
-            e.printStackTrace();
+            // Deschidem fereastra de autentificare
+            LoginWindow login = new LoginWindow();
+            login.setVisible(true);
 
-        }
+        });
     }
 }

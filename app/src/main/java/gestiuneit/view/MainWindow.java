@@ -275,6 +275,30 @@ public class MainWindow extends JFrame {
             contentPanel.repaint();
         });
 
+        // Actiunea butonului probleme tehnice
+        buttonProbleme.addActionListener(e -> {
+            ProblemeTehnicePanel panel = new ProblemeTehnicePanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+            contentPanel.add(panel.getProblemeTehnicePanel(), BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
+        //Actiunea butonului Rapoarte
+        buttonRapoarte.addActionListener(e -> {
+            RapoartePanel panel = new RapoartePanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+            contentPanel.add(panel.getRapoartePanel(), BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
         // Actiunea butonului Deconectare
         buttonDeconectare.addActionListener(e -> {
 

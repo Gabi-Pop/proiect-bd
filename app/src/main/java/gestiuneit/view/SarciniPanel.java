@@ -1,6 +1,7 @@
 package gestiuneit.view;
 
 import gestiuneit.dao.SarcinaDAO;
+
 import gestiuneit.model.Sarcina;
 import gestiuneit.model.Utilizator;
 
@@ -90,6 +91,7 @@ public class SarciniPanel {
 
         configureazaButoane();
         configureazaFiltre();
+        configureazaFiltruDupaRol();
         configureazaActiuni();
         incarcaSarcini();
     }
@@ -103,6 +105,19 @@ public class SarciniPanel {
                     "Lipseste comboAngajat sau comboAngajati din SarciniPanel.form.");
         }
         return filtru;
+    }
+
+    private void configureazaFiltruDupaRol() {
+        if (!angajat) return;
+
+        // Angajatul vede doar sarcinile proprii.
+        if (labelAngajat != null) labelAngajat.setVisible(false);
+        if (labelAngajati != null) labelAngajati.setVisible(false);
+        if (comboAngajat != null) comboAngajat.setVisible(false);
+        if (comboAngajati != null) comboAngajati.setVisible(false);
+
+        filtrePanel.revalidate();
+        filtrePanel.repaint();
     }
 
     private void configureazaButoane() {
@@ -235,7 +250,7 @@ public class SarciniPanel {
         String prioritate = (String) comboPrioritate.getSelectedItem();
         SarcinaDAO.Optiune angajatSelectat =
                 (SarcinaDAO.Optiune) filtruAngajat().getSelectedItem();
-        int idAngajat = angajatSelectat == null ? 0 : angajatSelectat.id();
+        int idAngajat = angajat || angajatSelectat == null ? 0 : angajatSelectat.id();
 
         sorter.setRowFilter(new RowFilter<DefaultTableModel, Integer>() {
             @Override

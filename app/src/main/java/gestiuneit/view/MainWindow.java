@@ -239,12 +239,37 @@ public class MainWindow extends JFrame {
             contentPanel.repaint();
         });
 
+        //Actiunea butonului sarcini
         buttonSarcini.addActionListener(e -> {
             SarciniPanel panel = new SarciniPanel(utilizator);
 
             contentPanel.removeAll();
             contentPanel.setLayout(new BorderLayout());
             contentPanel.add(panel.getSarciniPanel(), BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
+        //Actiunea butonului pontaj
+        buttonPontaj.addActionListener(e -> {
+            PontajPanel panel = new PontajPanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+            contentPanel.add(panel.getPontajPanel(), BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
+        //Actiunea butonului livrabil
+        buttonLivrabile.addActionListener(e -> {
+            LivrabilPanel panel = new LivrabilPanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+            contentPanel.add(panel.getLivrabilPanel(), BorderLayout.CENTER);
 
             contentPanel.revalidate();
             contentPanel.repaint();

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="gestiuneit.view.SarciniPanel">
+  <grid id="27dc6" binding="sarciniPanel" layout-manager="GridLayoutManager" row-count="5" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+    <margin top="20" left="20" bottom="20" right="20"/>
+    <constraints>
+      <xy x="20" y="20" width="695" height="400"/>
+    </constraints>
+    <properties>
+      <background color="-788999"/>
+    </properties>
+    <border type="none"/>
+    <children>
+      <component id="a8de5" class="javax.swing.JLabel" binding="labelTitlu">
+        <constraints>
+          <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Consolas" size="28" style="1"/>
+          <foreground color="-16777216"/>
+          <text value="Sarcini"/>
+        </properties>
+      </component>
+      <component id="e60e8" class="javax.swing.JLabel" binding="labelSubtitlu">
+        <constraints>
+          <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Consolas" size="16"/>
+          <foreground color="-16777216"/>
+          <text value="Gestionarea și vizualizarea sarcinilor."/>
+        </properties>
+      </component>
+      <grid id="77db3" binding="filtrePanel" layout-manager="GridLayoutManager" row-count="4" column-count="3" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+        <margin top="12" left="12" bottom="0" right="0"/>
+        <constraints>
+          <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <background color="-788999"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <component id="f4250" class="javax.swing.JTextField" binding="textCautare">
+            <constraints>
+              <grid row="0" column="0" row-span="2" col-span="3" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="150" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+            </properties>
+          </component>
+          <component id="8bb81" class="javax.swing.JLabel" binding="labelAngajat">
+            <constraints>
+              <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Angajat:"/>
+            </properties>
+          </component>
+          <component id="14f10" class="javax.swing.JComboBox" binding="comboAngajat">
+            <constraints>
+              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="-1" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+            </properties>
+          </component>
+          <component id="849a0" class="javax.swing.JComboBox" binding="comboStare">
+            <constraints>
+              <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="-1" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+            </properties>
+          </component>
+          <component id="4831" class="javax.swing.JLabel" binding="labelStare">
+            <constraints>
+              <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Stare:"/>
+            </properties>
+          </component>
+          <component id="53c37" class="javax.swing.JComboBox" binding="comboPrioritate">
+            <constraints>
+              <grid row="3" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="-1" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+            </properties>
+          </component>
+          <component id="7aa8a" class="javax.swing.JLabel" binding="labelPrioritate">
+            <constraints>
+              <grid row="2" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Prioritare"/>
+            </properties>
+          </component>
+        </children>
+      </grid>
+      <grid id="caaf1" binding="actiuniPanel" layout-manager="GridLayoutManager" row-count="1" column-count="6" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+        <margin top="12" left="12" bottom="12" right="0"/>
+        <constraints>
+          <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <background color="-788999"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <component id="122c9" class="javax.swing.JButton" binding="buttonAdauga">
+            <constraints>
+              <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
+                <minimum-size width="100" height="35"/>
+                <preferred-size width="100" height="35"/>
+                <maximum-size width="100" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <background color="-13981593"/>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Adaugă"/>
+            </properties>
+          </component>
+          <component id="a549d" class="javax.swing.JButton" binding="buttonModifica">
+            <constraints>
+              <grid row="0" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
+                <minimum-size width="100" height="35"/>
+                <preferred-size width="100" height="35"/>
+                <maximum-size width="100" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <background color="-13909249"/>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Modifică"/>
+            </properties>
+          </component>
+          <component id="f0109" class="javax.swing.JButton" binding="buttonSterge">
+            <constraints>
+              <grid row="0" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
+                <minimum-size width="100" height="35"/>
+                <preferred-size width="100" height="35"/>
+                <maximum-size width="100" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <background color="-5373934"/>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Șterge"/>
+            </properties>
+          </component>
+          <component id="535b4" class="javax.swing.JButton" binding="buttonDetalii">
+            <constraints>
+              <grid row="0" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
+                <minimum-size width="100" height="35"/>
+                <preferred-size width="100" height="35"/>
+                <maximum-size width="100" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <background color="-2631721"/>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Detalii"/>
+            </properties>
+          </component>
+          <component id="822f3" class="javax.swing.JButton" binding="buttonReimprospatare">
+            <constraints>
+              <grid row="0" column="5" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="1" indent="0" use-parent-layout="false">
+                <minimum-size width="175" height="35"/>
+                <preferred-size width="175" height="35"/>
+                <maximum-size width="175" height="35"/>
+              </grid>
+            </constraints>
+            <properties>
+              <font name="Consolas" size="16"/>
+              <foreground color="-16777216"/>
+              <text value="Reîmprospătează"/>
+            </properties>
+          </component>
+          <hspacer id="df91a">
+            <constraints>
+              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+          </hspacer>
+        </children>
+      </grid>
+      <scrollpane id="275dc" binding="scrollSarcini">
+        <constraints>
+          <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Consolas" size="14"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <component id="96f43" class="javax.swing.JTable" binding="tabelSarcini">
+            <constraints/>
+            <properties>
+              <font size="14"/>
+            </properties>
+          </component>
+        </children>
+      </scrollpane>
+    </children>
+  </grid>
+</form>

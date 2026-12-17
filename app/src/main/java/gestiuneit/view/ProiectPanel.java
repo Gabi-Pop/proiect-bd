@@ -75,6 +75,7 @@ public class ProiectPanel {
         };
 
         tabelProiecte.setModel(model);
+        tabelProiecte.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         tabelProiecte.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabelProiecte.getColumnModel().removeColumn(
                 tabelProiecte.getColumnModel().getColumn(0));
@@ -165,10 +166,7 @@ public class ProiectPanel {
         buttonDetalii.addActionListener(e -> afiseazaDetalii());
         buttonReimprospatare.addActionListener(e -> incarcaProiecte());
 
-        buttonAlocare.addActionListener(e -> {
-            if (obtineIdSelectat(true) == -1) return;
-            mesaj("Alocarea angajatilor va fi implementata in etapa urmatoare.");
-        });
+        buttonAlocare.addActionListener(e -> deschideAlocari());
     }
 
     private void incarcaProiecte() {
@@ -295,6 +293,42 @@ public class ProiectPanel {
         ProiectForm formular = new ProiectForm(parinte, utilizator, proiect, operatie);
         formular.setVisible(true);
         if (formular.isSalvat()) {
+            incarcaProiecte();
+        }
+    }
+
+    private void deschideAlocari() {
+        if (!administrator && !manager) return;
+
+        int id = obtineIdSelectat(true);
+        if (id == -1) return;
+
+        try {
+            // Verificam proiectul inainte de alocare
+            Proiect proiect = proiectDAO.obtineProiectDupaId(id, utilizator);
+            if (proiect == null) {
+                avertizare("Proiectul nu mai este disponibil.");
+                incarcaProiecte();
+                return;
+            }
+
+            if (!Proiect.PLANIFICAT.equals(proiect.getStare())
+                    && !Proiect.IN_LUCRU.equals(proiect.getStare())) {
+                avertizare("Alocarile sunt permise doar pentru proiectele active.");
+                incarcaProiecte();
+                return;
+            }
+
+            Window parinte = SwingUtilities.getWindowAncestor(proiectePanel);
+            AlocareAngajatiForm formular =
+                    new AlocareAngajatiForm(parinte, utilizator, proiect);
+            formular.setVisible(true);
+            incarcaProiecte();
+
+        } catch (SQLException e) {
+            afiseazaEroare(e);
+        } catch (IllegalArgumentException e) {
+            avertizare(e.getMessage());
             incarcaProiecte();
         }
     }

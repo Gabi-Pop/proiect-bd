@@ -6,6 +6,8 @@ import gestiuneit.model.Utilizator;
 import javax.swing.*;
 import java.awt.*;
 
+import java.awt.BorderLayout;
+
 public class MainWindow extends JFrame {
 
     // Panourile create in GUI Designer
@@ -232,6 +234,17 @@ public class MainWindow extends JFrame {
                     panel.getProiectePanel(),
                     BorderLayout.CENTER
             );
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+        });
+
+        buttonSarcini.addActionListener(e -> {
+            SarciniPanel panel = new SarciniPanel(utilizator);
+
+            contentPanel.removeAll();
+            contentPanel.setLayout(new BorderLayout());
+            contentPanel.add(panel.getSarciniPanel(), BorderLayout.CENTER);
 
             contentPanel.revalidate();
             contentPanel.repaint();
